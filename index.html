@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2c3e50">
+  <title>Cancionero — Iglesia Príncipe de Paz</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header"><h1>🎵 Cancionero — Iglesia Príncipe de Paz</h1></header>
+    <p id="estado" class="status" role="status">Conectando…</p>
+    <section class="worship">
+      <h2>📋 Canciones del Culto</h2>
+      <p id="cultoVacio">Todavía no hay canciones. Tocá «➕ Al Culto» en cualquier canción.</p>
+      <ol id="listaCulto"></ol>
+    </section>
+    <section id="vistaLista">
+      <button id="btnNueva" class="green">➕ Agregar canción</button>
+      <form id="formCancion" class="hidden">
+        <h2 id="tituloFormulario">🎼 Agregar canción</h2>
+        <label>Título<input id="titulo" required maxlength="200"></label>
+        <label>Tipo<select id="tipo"><option value="himno">Himno</option><option value="coro">Coro</option><option value="cancion">Canción</option><option value="escdominical">Escuela Dominical</option></select></label>
+        <label>Tonalidad<input id="tonalidad"></label>
+        <label>Base bíblica<input id="baseBiblica"></label>
+        <label>Nota<textarea id="nota" rows="2"></textarea></label>
+        <label>Letra<textarea id="letra" rows="8" required></textarea></label>
+        <div class="actions"><button class="green" type="submit">✅ Guardar</button><button type="button" id="btnCancelar" class="gray">Cancelar</button></div>
+      </form>
+      <section class="search">
+        <div class="search-row"><input id="buscador" type="search" placeholder="🔍 Buscar por título o letra…" aria-label="Buscar canciones"><button id="btnFiltro" type="button">☰ Filtrar canciones ▾</button></div>
+        <div id="filtros" class="filters hidden"><button data-tipo="todos" class="selected">Todas</button><button data-tipo="himno">Himnos</button><button data-tipo="coro">Coros</button><button data-tipo="cancion">Canciones</button><button data-tipo="escdominical">Escuela Dominical</button></div>
+      </section>
+      <h2>Lista completa</h2><p id="resumen" class="muted"></p><div id="canciones"></div>
+    </section>
+    <section id="vistaCancion" class="hidden">
+      <button id="btnVolver" class="gray">← Volver a la lista</button>
+      <div class="song-header"><h2 id="detalleTitulo"></h2><div><button id="btnMenos" class="blue compact">A−</button><button id="btnMas" class="blue compact">A+</button><button id="btnEditar" class="compact">✏️ Editar</button></div></div>
+      <p id="detalleTipo"></p><p id="detalleTonalidad"></p><p id="detalleBase"></p><p id="detalleNota"></p><pre id="detalleLetra"></pre>
+      <button id="btnEliminar" class="red compact">🗑️ Eliminar</button>
+    </section>
+    <footer>La información se comparte en línea. Cualquier persona con acceso a esta página puede editarla.</footer>
+  </main>
+</body>
+</html>
